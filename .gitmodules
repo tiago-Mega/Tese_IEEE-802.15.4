@@ -1,0 +1,12 @@
+[submodule "gr-foo"]
+	path = gr-foo
+	url = https://github.com/tiago-Mega/gr-foo.git
+[submodule "gr-bladeRF"]
+	path = gr-bladeRF
+	url = https://github.com/Nuand/gr-bladeRF.git
+[submodule "gr-ieee802-15-4"]
+	path = gr-ieee802-15-4
+	url = https://github.com/tiago-Mega/gr-ieee802-15-4.git
+[submodule "gr-advoqpsk"]
+	path = gr-advoqpsk
+	url = https://github.com/tiago-Mega/gr-advoqpsk.git
