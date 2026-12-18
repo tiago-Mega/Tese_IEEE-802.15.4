@@ -1,0 +1,8 @@
+
+=======================================================================================
+ Collection started on 2026-11-16_00:46:34
+Buffer size set to 4
+Sample Rate at 4e+06 Samp/sec
+Preamble sample length at 4e+06 Samp/sec is 640
+Packet sample length at 4e+06 Samp/sec is 17024
+=======================================================================================

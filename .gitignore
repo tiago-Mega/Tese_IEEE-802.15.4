@@ -1,0 +1,29 @@
+# Complete cloned repositories
+gr-foo
+gr-bladeRF
+gr-advqopsk
+gr-ieee802-15-4
+
+/gr-foo/
+/gr-bladeRF/
+/gr-advqopsk/
+/gr-ieee802-15-4/
+
+# Build files
+build/
+cmake-build-*/
+__pycache__/
+*.pyc
+
+# IDE files
+.vscode/
+.idea/
+
+# Temporary files
+*.log
+*.tmp
+
+# Sensor samples
+*.cap
+*.pcap
+*.cf32

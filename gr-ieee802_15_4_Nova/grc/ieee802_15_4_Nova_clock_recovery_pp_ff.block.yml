@@ -1,0 +1,70 @@
+id: ieee802_15_4_Nova_clock_recovery_pp_ff
+label: clock_recovery_pp_ff
+category: '[ieee802_15_4_Nova]'
+
+templates:
+  imports: from gnuradio import ieee802_15_4_Nova
+  make: ieee802_15_4_Nova.clock_recovery_pp_ff(${omega}, ${gain_omega}, ${mu}, ${gain_mu}, ${omega_relative_limit})
+
+#  Make one 'parameters' list entry for every parameter you want settable from the GUI.
+#     Keys include:
+#     * id (makes the value accessible as keyname, e.g. in the make entry)
+#     * label (label shown in the GUI)
+#     * dtype (e.g. int, float, complex, byte, short, xxx_vector, ...)
+#     * default
+parameters:
+-   id: omega
+    label: Omega
+    dtype: float
+    default: samp_per_sym*(1+0.0)
+
+-   id: gain_omega
+    label: Gain Omega
+    dtype: float
+    default: '0.000225'
+
+-   id: mu
+    label: Mu
+    dtype: float
+    default: '0.5'
+
+-   id: gain_mu
+    label: Gain Mu
+    dtype: float
+    default: '0.03'
+
+-   id: omega_relative_limit
+    label: Omega Relative Limit
+    dtype: float
+    default: '0.0002'
+
+#  Make one 'inputs' list entry per input and one 'outputs' list entry per output.
+#  Keys include:
+#      * label (an identifier for the GUI)
+#      * domain (optional - stream or message. Default is stream)
+#      * dtype (e.g. int, float, complex, byte, short, xxx_vector, ...)
+#      * vlen (optional - data stream vector length. Default is 1)
+#      * optional (optional - set to 1 for optional inputs. Default is 0)
+inputs:
+- label: in
+#  domain: stream
+  dtype: float
+#  vlen: 1 
+#  optional: 0
+
+outputs:
+- label: out
+#  domain: stream
+  dtype: float
+#  vlen: 1
+#  optional: 0
+
+- label: sync_out
+#  domain: stream
+  dtype: int
+#  vlen: 1
+#  optional: 1
+
+#  'file_format' specifies the version of the GRC yml format used in the file
+#  and should usually not be changed.
+file_format: 1

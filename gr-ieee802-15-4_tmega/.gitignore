@@ -1,0 +1,76 @@
+
+# ==========================================
+# Build directories
+# ==========================================
+build/
+cmake-build-*/
+_build/
+dist/
+install/
+
+# ==========================================
+# CMake generated files
+# ==========================================
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+CTestTestfile.cmake
+compile_commands.json
+
+# ==========================================
+# Compiled binaries and libraries
+# ==========================================
+*.o
+*.obj
+*.so
+*.so.*
+*.a
+*.dll
+*.dylib
+*.exe
+*.out
+
+# ==========================================
+# Python temporary files
+# ==========================================
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+.eggs/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.venv/
+venv/
+
+# ==========================================
+# GNU Radio / generated files
+# ==========================================
+*.grc~
+*.grc.bak
+*.swp
+
+# ==========================================
+# Logs and temporary files
+# ==========================================
+*.log
+*.tmp
+*.bak
+*~
+
+# ==========================================
+# IDE configuration
+# ==========================================
+.vscode/
+.idea/
+*.code-workspace
+
+# ==========================================
+# OS files
+# ==========================================
+.DS_Store
+Thumbs.db
+desktop.ini

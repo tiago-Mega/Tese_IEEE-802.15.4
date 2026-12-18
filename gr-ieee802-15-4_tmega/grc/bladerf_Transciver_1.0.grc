@@ -1,0 +1,410 @@
+options:
+  parameters:
+    author: Tiago Mega
+    catch_exceptions: 'True'
+    category: '[GRC Hier Blocks]'
+    cmake_opt: ''
+    comment: ''
+    copyright: ''
+    description: ''
+    gen_cmake: 'On'
+    gen_linking: dynamic
+    generate_options: qt_gui
+    hier_block_src_path: '.:'
+    id: OQPSK_Transiver
+    max_nouts: '0'
+    output_language: python
+    placement: (0,0)
+    qt_qss_theme: ''
+    realtime_scheduling: ''
+    run: 'True'
+    run_command: '{python} -u {filename}'
+    run_options: prompt
+    sizing_mode: fixed
+    thread_safe_setters: ''
+    title: NUAND_flowgraph_2.0
+    window_size: (1000,1000)
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [8, 8]
+    rotation: 0
+    state: enabled
+
+blocks:
+- name: filename
+  id: variable
+  parameters:
+    comment: ''
+    value: filename_module.next_name("tx_802154")
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [272, 8.0]
+    rotation: 0
+    state: enabled
+- name: samp_rate
+  id: variable
+  parameters:
+    comment: ''
+    value: '4000000'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [176, 8.0]
+    rotation: 0
+    state: enabled
+- name: bladeRF_sink_0
+  id: bladeRF_sink
+  parameters:
+    affinity: ''
+    alias: ''
+    bias_tee0: 'False'
+    bias_tee1: 'False'
+    buffers: '512'
+    buflen: '4096'
+    bw: 2e6
+    comment: ''
+    dac: '10000'
+    dc_calibration: LPF_TUNING
+    device_id: '0'
+    feature: default
+    fpga_image: ''
+    fpga_reload: 'False'
+    freq: 2.45e9
+    gain0: '10'
+    gain1: '10'
+    if_gain0: '20'
+    if_gain1: '20'
+    in_clk: ONBOARD
+    lpf_mode: disabled
+    maxoutbuf: '0'
+    metadata: 'False'
+    minoutbuf: '0'
+    nchan: '1'
+    out_clk: 'False'
+    ref_clk: 10e6
+    sample_format: 16bit
+    sample_rate: samp_rate
+    sampling: internal
+    show_pmic: 'False'
+    smb: 38.4e6
+    tamer: internal
+    trigger0: 'False'
+    trigger1: 'False'
+    trigger_role0: master
+    trigger_role1: master
+    trigger_signal0: J51_1
+    trigger_signal1: J51_1
+    use_dac: 'False'
+    use_ref_clk: 'False'
+    verbosity: debug
+    xb200: none
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1344, 164.0]
+    rotation: 0
+    state: enabled
+- name: blocks_file_sink_0
+  id: blocks_file_sink
+  parameters:
+    affinity: ''
+    alias: ''
+    append: 'False'
+    comment: ''
+    file: filename
+    type: byte
+    unbuffered: 'True'
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [952, 368.0]
+    rotation: 0
+    state: enabled
+- name: blocks_file_sink_1
+  id: blocks_file_sink
+  parameters:
+    affinity: ''
+    alias: ''
+    append: 'False'
+    comment: ''
+    file: /home/tmega/Tese/gr-ieee802-15-4_tmega/PHY_tmp.cap
+    type: complex
+    unbuffered: 'False'
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1184, 24.0]
+    rotation: 0
+    state: disabled
+- name: blocks_file_sink_2
+  id: blocks_file_sink
+  parameters:
+    affinity: ''
+    alias: ''
+    append: 'False'
+    comment: ''
+    file: /home/tmega/Tese/gr-ieee802-15-4_tmega/testSample/samp_receiver.cap
+    type: complex
+    unbuffered: 'False'
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1184, 184.0]
+    rotation: 0
+    state: enabled
+- name: blocks_message_strobe_0
+  id: blocks_message_strobe
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    msg: pmt.cons(pmt.PMT_NIL, pmt.init_u8vector(30, [0x3f, 0x63] + [0]*28))
+    period: '1000'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [56, 320.0]
+    rotation: 0
+    state: enabled
+- name: blocks_null_source_0
+  id: blocks_null_source
+  parameters:
+    affinity: ''
+    alias: ''
+    bus_structure_source: '[[0,],]'
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    num_outputs: '1'
+    type: complex
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [728, 272.0]
+    rotation: 0
+    state: enabled
+- name: filename_module
+  id: epy_module
+  parameters:
+    alias: ''
+    comment: ''
+    source_code: "import os\nimport re\n\ndef next_name(prefix=\"tx\", d=\"/home/tmega/Tese/gr-ieee802-15-4_tmega/testSample\"\
+      , ext=\".cfile\", width=3):\n    os.makedirs(d, exist_ok=True)\n    pat = re.compile(rf\"\
+      ^{re.escape(prefix)}_(\\d+){re.escape(ext)}$\")\n    nums = [int(m.group(1))\
+      \ for f in os.listdir(d) if (m := pat.match(f))]\n    n = max(nums, default=0)\
+      \ + 1\n    return os.path.join(d, f\"{prefix}_{n:0{width}d}{ext}\")\n\n# this\
+      \ module will be imported in the into your flowgraph"
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [448, 8.0]
+    rotation: 0
+    state: enabled
+- name: foo_wireshark_connector_0
+  id: foo_wireshark_connector
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    debug: 'False'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    tech: '195'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [696, 320.0]
+    rotation: 0
+    state: disabled
+- name: foo_wireshark_connector_1
+  id: foo_wireshark_connector
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    debug: 'False'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    tech: '195'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [736, 376.0]
+    rotation: 0
+    state: enabled
+- name: ieee802_15_4_mac_0
+  id: ieee802_15_4_mac
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    debug: 'False'
+    dst: '0xffff'
+    dst_pan: '0x0022'
+    fcf: '0x8841'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    seq_nr: '0'
+    src: '0x0002'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [344, 272.0]
+    rotation: 0
+    state: enabled
+- name: ieee802_15_4_oqpsk_phy_0
+  id: ieee802_15_4_oqpsk_phy
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [904, 272.0]
+    rotation: 0
+    state: enabled
+- name: ieee802_15_4_rime_stack_0
+  id: ieee802_15_4_rime_stack
+  parameters:
+    affinity: ''
+    alias: ''
+    bc_channels: '[129]'
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    rime_add: '[23,42]'
+    ruc_channels: '[131]'
+    uc_channels: '[130]'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [896, 136.0]
+    rotation: 0
+    state: disabled
+- name: qtgui_freq_sink_x_0
+  id: qtgui_freq_sink_x
+  parameters:
+    affinity: ''
+    alias: ''
+    alpha1: '1.0'
+    alpha10: '1.0'
+    alpha2: '1.0'
+    alpha3: '1.0'
+    alpha4: '1.0'
+    alpha5: '1.0'
+    alpha6: '1.0'
+    alpha7: '1.0'
+    alpha8: '1.0'
+    alpha9: '1.0'
+    autoscale: 'False'
+    average: '1.0'
+    axislabels: 'True'
+    bw: samp_rate
+    color1: '"blue"'
+    color10: '"dark blue"'
+    color2: '"red"'
+    color3: '"green"'
+    color4: '"black"'
+    color5: '"cyan"'
+    color6: '"magenta"'
+    color7: '"yellow"'
+    color8: '"dark red"'
+    color9: '"dark green"'
+    comment: ''
+    ctrlpanel: 'False'
+    fc: 2.45e9
+    fftsize: '1024'
+    freqhalf: 'True'
+    grid: 'False'
+    gui_hint: ''
+    label: Relative Gain
+    label1: ''
+    label10: ''''''
+    label2: ''''''
+    label3: ''''''
+    label4: ''''''
+    label5: ''''''
+    label6: ''''''
+    label7: ''''''
+    label8: ''''''
+    label9: ''''''
+    legend: 'True'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    name: '""'
+    nconnections: '1'
+    norm_window: 'False'
+    showports: 'False'
+    tr_chan: '0'
+    tr_level: '0.0'
+    tr_mode: qtgui.TRIG_MODE_FREE
+    tr_tag: '""'
+    type: complex
+    units: dB
+    update_time: '0.10'
+    width1: '1'
+    width10: '1'
+    width2: '1'
+    width3: '1'
+    width4: '1'
+    width5: '1'
+    width6: '1'
+    width7: '1'
+    width8: '1'
+    width9: '1'
+    wintype: window.WIN_BLACKMAN_hARRIS
+    ymax: '10'
+    ymin: '-140'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1192, 352.0]
+    rotation: 0
+    state: disabled
+
+connections:
+- [blocks_message_strobe_0, strobe, ieee802_15_4_mac_0, app in]
+- [blocks_message_strobe_0, strobe, ieee802_15_4_rime_stack_0, bcin]
+- [blocks_null_source_0, '0', ieee802_15_4_oqpsk_phy_0, '0']
+- [foo_wireshark_connector_0, '0', blocks_file_sink_0, '0']
+- [foo_wireshark_connector_1, '0', blocks_file_sink_0, '0']
+- [ieee802_15_4_mac_0, app out, ieee802_15_4_rime_stack_0, fromMAC]
+- [ieee802_15_4_mac_0, pdu out, foo_wireshark_connector_0, in]
+- [ieee802_15_4_mac_0, pdu out, foo_wireshark_connector_1, in]
+- [ieee802_15_4_mac_0, pdu out, ieee802_15_4_oqpsk_phy_0, txin]
+- [ieee802_15_4_oqpsk_phy_0, '0', bladeRF_sink_0, '0']
+- [ieee802_15_4_oqpsk_phy_0, '0', blocks_file_sink_1, '0']
+- [ieee802_15_4_oqpsk_phy_0, '0', blocks_file_sink_2, '0']
+- [ieee802_15_4_oqpsk_phy_0, '0', qtgui_freq_sink_x_0, '0']
+- [ieee802_15_4_rime_stack_0, toMAC, ieee802_15_4_mac_0, app in]
+
+metadata:
+  file_format: 1
+  grc_version: 3.10.9.2
