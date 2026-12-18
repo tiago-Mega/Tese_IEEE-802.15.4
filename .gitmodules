@@ -3,7 +3,7 @@
 	url = https://github.com/tiago-Mega/gr-foo.git
 [submodule "gr-bladeRF"]
 	path = gr-bladeRF
-	url = https://github.com/Nuand/gr-bladeRF.git
+	url = https://github.com/tiago-Mega/gr-bladeRF.git
 [submodule "gr-ieee802-15-4"]
 	path = gr-ieee802-15-4
 	url = https://github.com/tiago-Mega/gr-ieee802-15-4.git
